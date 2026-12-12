@@ -177,6 +177,10 @@
   .faq p { margin: 10px 0 0; color: var(--muted); max-width: 65ch; }
 
   footer { margin-top: 72px; padding: 20px 0 30px; font-size: 14px; color: var(--muted); }
+  footer .a11y { margin: 10px 0 0; }
+  .share { margin-top: 18px; }
+  .share p { margin: 0 0 8px; }
+  .share .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink-2); }
   footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
   .sticky { display: none; }
@@ -404,6 +408,7 @@
       <span>כסף בקטנה · כלכלת משפחה · סדר בבית. שקט בכיס. וזה, בקטנה.</span>
       <span><a target="_top" href="mailto:kesefbaktana@gmail.com">kesefbaktana@gmail.com</a> · <a target="_top" href="tel:+972543263131">054-326-3131</a></span>
     </div>
+    <p class="a11y">העסק פטור מחובת הנגשת אתר לפי דין. לכל סיוע או התאמה נשמח לעזור בטלפון או בוואטסאפ: <a target="_top" href="tel:+972543263131">054-326-3131</a>.</p>
   </footer>
 </div>
 
@@ -415,12 +420,12 @@ const CONFIG = {
   // כתובת ה-/exec של Apps Script. ריק = מצב תצוגה, שום דבר לא נשלח
   endpoint: "https://script.google.com/macros/s/AKfycbwTWPUSWSpEtkrH4cupTNwM8gPDAJY2zkhk3wMKOewjiMjVVNCeFaq0RHAswlQBdNzJqg/exec",
   // המועד מגיע ממאפייני הסקריפט WEBINAR_DATE ו-WEBINAR_TIME (doGet מזריק). בלי מאפיינים - הטקסט החלופי
-  dateText: "__DATE__".replace(/^__DATE__$/, "אמצע ינואר 2027"),
-  timeText: "__TIME__".replace(/^__TIME__$/, "") ? "__TIME__" + " · 50 דקות" : "התאריך המדויק יישלח במייל",
-  timeShort: "__TIME__".replace(/^__TIME__$/, "יישלח במייל"),
+  dateText: "__DATE__".replace(/^__DATE__$/, "יום שלישי, 5 בינואר 2027"),
+  timeText: ("__TIME__".replace(/^__TIME__$/, "") || "20:30") + " · 50 דקות",
+  timeShort: "__TIME__".replace(/^__TIME__$/, "20:30"),
   // לכפתור "הוספה ליומן" אחרי ההרשמה. פורמט: 20261124T183000Z (שעון UTC). ריק = בלי כפתור
-  calStartUtc: "",
-  calEndUtc: ""
+  calStartUtc: "20270105T183000Z",
+  calEndUtc: "20270105T192000Z"
 };
 
 const fillCfg = () => document.querySelectorAll("[data-cfg]").forEach(el => { el.textContent = CONFIG[el.dataset.cfg] || ""; });
@@ -577,8 +582,9 @@ function showDone(name, demo, email) {
   box.innerHTML = `<div class="done" tabindex="-1">
     <div class="stamp">נרשמתם</div>
     <h2></h2>
-    <p>את המועד המדויק ואת הקישור למפגש אשלח אליכם למייל. לא מוצאים? הציצו בתיקיית הספאם או בקידומי מכירות.</p>
+    <p>את הקישור למפגש אשלח אליכם למייל. לא מוצאים? הציצו בתיקיית הספאם או בקידומי מכירות.</p>
     ${cal}
+    <div class="share"><p>מכירים זוג שזה יעזור לו?</p><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("נרשמתי לוובינר חינמי של כסף בקטנה: לאן הולך הכסף שלנו כל חודש, ומה עושים עם זה. " + CONFIG.dateText + " ב-" + CONFIG.timeShort + ", ב-Google Meet. חשבתי שיעניין אתכם: https://kesefbaktana.github.io/webinar/?src=referral")}">שלחו להם בוואטסאפ</a></div>
     ${demo ? '<div class="demo">מצב תצוגה: הטופס עוד לא מחובר, הפרטים לא נשלחו.</div>' : ""}
     <div class="profile" id="profile">
       <h3>עוד דקה, אם נוח לכם</h3>
