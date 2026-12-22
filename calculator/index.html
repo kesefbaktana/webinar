@@ -327,6 +327,13 @@ function firstStatus(today, first) {
     // המספר מבודד משמאל לימין, וה-₪ אחריו בכיוון העברי: קודם המספר, אחר כך הסימן
     return '<span class="' + (x < 0 ? "neg" : "") + '"><bdi dir="ltr">' + (x < 0 ? "-" : "") + fmt(Math.abs(x)) + "</bdi> ₪</span>";
   }
+  // סך הכל מחזירים: הלקח מהקרוסלה "חצי אחוז ריבית" - לא רק ההחזר החודשי (22.12)
+  function totalText(pay, loan, years) {
+    if (!(pay > 0) || !(years > 0)) return "";
+    var tot = pay * years * 12;
+    return "סך הכל מחזירים לאורך " + years + " שנה: " + money(tot) + ", מזה ריבית: " + money(tot - loan) + " (ריבית אחת, בלי הצמדה).";
+  }
+
   function pct(x) { return '<bdi dir="ltr">' + (x * 100).toFixed(1) + "%</bdi>"; }
   // מספר עם ₪ בתוך טקסט - כמו בשאר הכרטיסים
   function isoNums(t) { return String(t).replace(/(\d[\d,]*) ₪/g, '<bdi dir="ltr">$1</bdi> ₪'); }
@@ -386,14 +393,14 @@ function firstStatus(today, first) {
     $("res3").innerHTML =
       card("המחיר להמחשה", isoNums(e.rangeText), "מה מגביל: " + e.binding + ". הטווח הוא בין הריבית שהכנסתם לריבית גבוהה בנקודת אחוז. תקרה להמחשה, לא מה שהבנק יאשר.", "key range") +
       card("ההלוואה שההחזר הנוח מחזיר", money(e.loan), (ltvBinds ? "זו ההלוואה שההחזר מאפשר. בפועל ההון העצמי ואחוז המימון מגבילים, ולכן המחיר נמוך יותר. " : "") +
-        "הון עצמי שנשאר לקנייה עצמה, אחרי כרית ועלויות: " + money(e.avail));
+        "הון עצמי שנשאר לקנייה עצמה, אחרי כרית ועלויות: " + money(e.avail) + ". " + totalText(e.comfort, e.loan, c.years));
     if (e.verdict === undefined) {
       $("res4").innerHTML = '<p class="empty">הכניסו מחיר של דירה שראיתם.</p>';
     } else {
       $("res4").innerHTML =
         card("התוצאה, להמחשה לפי מה שהזנתם", verdictText(e.verdict), "", "key txt") +
         card("הלוואה נדרשת", money(e.apt_loan), "אחוז מימון: " + pct(e.apt_ltv)) +
-        card("החזר חודשי", money(e.apt_pay), "") +
+        card("החזר חודשי", money(e.apt_pay), totalText(e.apt_pay, e.apt_loan, c.years)) +
         card("נשאר בסוף חודש אחרי הקנייה", money(e.apt_left), "היום " + leftWords(e.today) + " (" + star(1).trim() + ")") +
         card(star(3) + "בחודש רע, אחרי הקנייה", money(e.apt_bad), "");
     }
