@@ -154,7 +154,7 @@ bdi{unicode-bidi:isolate}
   </fieldset>
 
   <h2><span class="n">2</span>ההחזר הנוח · 3 מספרים</h2>
-  <p>3 המספרים: <span class="star">★1</span> כמה נשאר בסוף חודש היום, <span class="star">★2</span> כמה נשאר בצד אחרי הקנייה, <span class="star">★3</span> מבחן החודש הרע.</p>
+  <p>3 המספרים: <span class="star">★1</span> כמה נשאר בסוף חודש היום, <span class="star">★2</span> כמה להשאיר בצד אחרי הקנייה, <span class="star">★3</span> מבחן החודש הרע.</p>
   <div id="res2"></div>
   <p class="note" id="scopeNote">המחשבון נותן תמונה ראשונה, לא תוכנית. הלוואות, הכנסה משתנה או כמה יעדים ביחד - זה כבר דורש פירוק מלא<span id="scopeTail">, ואת זה עושים בעבודה אישית</span>.</p>
 
@@ -376,7 +376,7 @@ function firstStatus(today, first) {
         ((c.sav ? "גם אם ההחזר יעלה ב-15%, עדיין תמשיכו לחסוך." : "גם אם ההחזר יעלה ב-15%, עדיין תסגרו את החודש.") + " זה " + pct(e.pct) + " מההכנסה. " +
         (c.rent ? "שכר הדירה כבר לא יוצא אחרי הקנייה, ולכן ההחזר יכול להיות גדול ממה שנשאר היום. " : "") +
         "הבנק יכול לאשר יותר, אבל הגבול שלו הוא לא היעד שלכם."), "key big") +
-      card(star(2) + "כמה נשאר בצד אחרי הקנייה", money(e.cushion), "חודשי ההוצאות שבחרתם, כולל ההחזר החדש. הכרית לא נכנסת לקנייה.") +
+      card(star(2) + "כמה להשאיר בצד אחרי הקנייה", money(e.cushion), "חודשי ההוצאות שבחרתם, כולל ההחזר החדש. הכרית לא נכנסת לקנייה.") +
       card(star(3) + "מבחן החודש הרע: נשאר או חסר", money(e.bad),
         coverText(e.cover) + ". ההכנסה יורדת ב-20% והחיסכון נעצר. גם החזר נוח יכול להיכנס למינוס בחודש רע, ובשביל זה יש כרית. מינוס גדול אומר שההחזר רחוק מנוח.");
     if (!e.loanReady) {
@@ -514,7 +514,7 @@ function firstStatus(today, first) {
     if (e) {
       rows.push(["★1 בסוף חודש, היום", lw(e.today)]);
       rows.push(["ההחזר הנוח לכם", fmt(e.comfort) + " ₪"]);
-      rows.push(["★2 נשאר בצד אחרי הקנייה", fmt(e.cushion) + " ₪"]);
+      rows.push(["★2 להשאיר בצד אחרי הקנייה", fmt(e.cushion) + " ₪"]);
       rows.push(["★3 בחודש רע", lw(e.bad) + " · " + coverText(e.cover)]);
       if (e.loanReady) { rows.push(["המחיר להמחשה", e.rangeText]); rows.push(["מה מגביל", e.binding]); }
       if (e.verdict) rows.push(["בדיקת הדירה", verdictText(e.verdict)]);
