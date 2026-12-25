@@ -107,7 +107,7 @@ bdi{unicode-bidi:isolate}
   <div class="note" id="exampleNote"></div>
 
   <h2><span class="n">0</span>שלושת הצעדים</h2>
-  <p>מהוובינר "לאן הולך הכסף שלכם?". מה שממלאים כאן עובר לבד לחלק 1: ההוצאות, שכר הדירה והחיסכון. לא הייתם בוובינר? אפשר לדלג ולמלא את חלק 1 ישירות.</p>
+  <p>מה יוצא בכל חודש, מה חוזר פעם בשנה וכמה הולך לחיסכון. מה שממלאים כאן עובר לבד לחלק 1. כבר יודעים את המספרים? אפשר לדלג ולמלא את חלק 1 ישירות.</p>
   <div id="steps"></div>
 
   <h2><span class="n">1</span>הנתונים שלכם</h2>
@@ -554,8 +554,6 @@ function firstStatus(today, first) {
   // הגיע ממייל ההמשך עם הסכמה: ההזמנה לשיחה מובילה לטופס הפיילוט, כמו במייל
   try {
     var QS = new URLSearchParams(location.search), SRC = QS.get("src"), UNTIL = Number(QS.get("until"));
-    // הגיעו מהוובינר: הכותרת מחברת למה שהובטח שם, ולא רק למשכנתא
-    if (/^(gift|followup)/.test(SRC || "")) $("subLine").innerHTML = "המחשבון מהוובינר: 3 הצעדים, ואז כמה החזר נוח לכם<br>מאלישיב, איש כספים בתאגיד";
     if (SRC === "gift") { $("ctaCall").style.display = "none"; $("scopeTail").style.display = "none"; }
     // רק עד שהפיילוט נסגר. אחרי זה - ההזמנה הרגילה
     if (SRC === "followup" && UNTIL && Date.now() < UNTIL) $("ctaCall").innerHTML = 'רוצים לעבור על זה ביחד? <a class="ig" href="../pilot/?src=followup">השאירו פרטים לשיחת היכרות</a> - 20 דקות, בלי התחייבות.';
